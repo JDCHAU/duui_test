@@ -1,0 +1,37 @@
+1. scontrol token username=root
+2.copy paste token 
+
+3.
+DUUISlurmDriver.java line286
+boolean ok = PortManager.waitUntilHttpReachable(
+    "http://localhost                      // change url
+    +:" + hostPort + "/v1/communication_layer",
+    200,
+    null,
+    Duration.ofMinutes(1),
+    Duration.ofSeconds(2)
+);
+4. line306 310
+// new url
+IDUUICommunicationLayer layer = responsiveAfterTime("http://127.0.0.1" + ":" + hostPort, jc, _http_timeout_s, _client, _luaContext, skipVerification);
+
+5.line 426
+
+PortManager.waitUntilHttpReachable(
+    "http://rohan.hucompute.org:" + hostPort + "/v1/communication_layer", …);
+
+responsiveAfterTime(
+    "http://rohan.hucompute.org:" + hostPort, …);
+
+String url = "ws://rohan.hucompute.org:" + hostPort
+          + DUUIComposer.V1_COMPONENT_ENDPOINT_PROCESS_WEBSOCKET;
+
+
+-------------------------------------------------------------
+changed file:
++ - DUUIPipelinComponent.java
++ driver
+       |- slurm 
+
++ test
+    |- slurmDriver
